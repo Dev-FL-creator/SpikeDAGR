@@ -1,6 +1,6 @@
 ## Overview
 
-This repository contains the implementation of our dual-branch object detection framework.
+This repository contains the implementation of our RGB-Event dual-branch object detection framework.
 
 ![Network Architecture](assets/OverallNetwork.png)
 
@@ -133,8 +133,7 @@ CUDA_VISIBLE_DEVICES=$DEVICE python scripts/test_dsec_snn_v3_2branch_enhance_int
     --output_directory $LOG_DIR \
     --num_interframe_steps 10
 ```
-This last script will write the high-rate detections from our method into the folder `$LOG_DIR/$WANDB_DIR`, 
-where `$WANDB_DIR` is the automatically generated folder created by wandb. 
+
 To visualize the detections, use the following script: 
 ```bash
 python scripts/visualize_detections.py --detections_folder $LOG_DIR/$WANDB_DIR \
@@ -145,7 +144,22 @@ python scripts/visualize_detections.py --detections_folder $LOG_DIR/$WANDB_DIR \
                                        
 ```
 This will start a visualization window showing the detections over a given sequence. If you want to save the detections 
-to a video, use the `--write_to_output` flag, which will create a video in the folder `$LOG_DIR/$WANDB_DIR/visualization}`.  
+to a video, use the `--write_to_output` flag, which will create a video in the folder `$LOG_DIR/$WANDB_DIR/visualization}`.
+
+### Sample Detection Results
+
+Below are example detection results on DSEC test sequences:
+
+<table>
+  <tr>
+    <td><img src="assets/zurich_city_13_b.gif" width="400"/><br/><center>zurich_city_13_b</center></td>
+    <td><img src="assets/zurich_city_14_b.gif" width="400"/><br/><center>zurich_city_14_b</center></td>
+  </tr>
+  <tr>
+    <td><img src="assets/zurich_city_14_c.gif" width="400"/><br/><center>zurich_city_14_c</center></td>
+    <td><img src="assets/zurich_city_15_a.gif" width="400"/><br/><center>zurich_city_15_a</center></td>
+  </tr>
+</table>  
 
 ## Training 
 To train on DSEC, make a symlink to the data directory via 
