@@ -6,7 +6,7 @@ from torch.utils.checkpoint import checkpoint as activation_checkpoint
 from torch_geometric.data import Data
 from yolox.models import YOLOX, YOLOXHead, IOUloss
 
-from dagr.model.networks.hybrid_backbone_v3 import HybridBackbone
+from dagr.model.networks.hybrid_backbone_v3_2branch import HybridBackbone
 from dagr.model.backbones.sdt_v3 import SpikformerV3Extractor
 from dagr.model.layers.spline_conv import SplineConvToDense
 from dagr.model.layers.conv import ConvBlock
