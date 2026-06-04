@@ -1,3 +1,9 @@
+## Overview
+
+This repository contains the implementation of our dual-branch object detection framework.
+
+![Network Architecture](assets/OverallNetwork.png)
+
 ## Installation
 First, download the github repository and its dependencies
 ```bash
