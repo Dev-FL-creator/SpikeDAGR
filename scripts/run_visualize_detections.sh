@@ -11,10 +11,10 @@ VIS_SCRIPT=scripts/visualize_detections.py
 
 # Detections folder (where .npy files are located)
 # Update this to match interframe test output directory
-DETECTIONS_FOLDER=/media/data/hucao/jinkai/dagr/logs_snn_fusion_v3/DSEC_Det/detection/fusion_event_image_sdtv3_bs4_2branch_enhance_interframe
+DETECTIONS_FOLDER=/path/to/logs/DSEC_Det/detection/fusion_event_image_sdtv3_bs4_2branch_enhance_interframe
 
 # DSEC dataset directory (test split)
-DATASET_DIR=/media/data/hucao/zhenwu/hucao/DSEC/DSEC_Det/test
+DATASET_DIR=/path/to/DSEC/DSEC_Det/test
 
 # Sequence to visualize (change as needed)
 SEQUENCE=zurich_city_13_b

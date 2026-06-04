@@ -13,7 +13,7 @@ PYTHON=python
 TORCHRUN=torchrun
 TRAIN_SCRIPT=scripts/train_dsec_snn_v3_2branch_enhance.py
 
-OUTPUT_DIR=/media/data/hucao/jinkai/dagr/logs_snn_fusion_v3
+OUTPUT_DIR=/path/to/logs
 EXP_NAME=fusion_event_image_sdtv3_bs8_2branch_enhance
 
 
@@ -32,7 +32,7 @@ SDT_CHECKPOINT=0           # 开启 Checkpointing 以节省显存
 # --- [选项 1: 加载 19M 预训练权重] (默认不开启) ---
 # 匹配权重的特殊结构 (SR=4, 最后一层Dim=360)
 # ----------------------------------------------------------
-# PRETRAINED_WEIGHT="/media/data/hucao/jinkai/dagr/sdtv3_ckpts/V3_19.0M_1x4.pth"
+# PRETRAINED_WEIGHT="/path/to/pretrained/V3_19.0M_1x4.pth"
 # SDT_EMBED_DIMS="64 128 256 360"  # 预训练权重的最后一层是特殊的 360
 # SDT_DEPTHS="2 2 6 2"            
 # SDT_NUM_HEADS=8
@@ -60,7 +60,7 @@ WEIGHT_DECAY=0.00001
 # 数据集设置
 DATASET=DSEC_Det
 EXP_TREND=full           # fast | mid | full
-DATASET_DIR=/media/data/hucao/zhenwu/hucao/DSEC
+DATASET_DIR=/path/to/DSEC
 
 # 日志文件
 mkdir -p "$OUTPUT_DIR"

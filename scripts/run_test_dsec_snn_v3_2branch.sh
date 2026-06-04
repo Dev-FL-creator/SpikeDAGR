@@ -13,7 +13,7 @@ PYTHON=python
 TEST_SCRIPT=scripts/test_dsec_snn_v3_2branch.py
 
 # Output directory (should match training)
-OUTPUT_DIR=/media/data/hucao/jinkai/dagr/logs_snn_fusion_v3
+OUTPUT_DIR=/path/to/logs
 EXP_NAME=fusion_event_image_sdtv3_bs8_2branch
 
 # ------------------------------------------------------------------------------
@@ -47,7 +47,7 @@ BATCH_SIZE=8
 
 # Dataset
 DATASET=DSEC_Det
-DATASET_DIR=/media/data/hucao/zhenwu/hucao/DSEC
+DATASET_DIR=/path/to/DSEC
 
 # Checkpoint path - UPDATE THIS to your actual checkpoint
 CHECKPOINT="${OUTPUT_DIR}/DSEC_Det/detection/${EXP_NAME}/last_model.pth"

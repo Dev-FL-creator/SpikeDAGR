@@ -3,7 +3,7 @@ First, download the github repository and its dependencies
 ```bash
 WORK_DIR=/path/to/work/directory/
 cd $WORK_DIR
-git clone git@github.com:uzh-rpg/dagr.git
+git clone git@github.com:Dev-FL-creator/dagr.git
 DAGR_DIR=$WORK_DIR/dagr
 
 cd $DAGR_DIR 
@@ -30,6 +30,8 @@ Finally, install the dagr package
 ```bash
 pip install -e .
 ```
+
+**Note**: You can refer to `requirements.txt` for a complete list of package versions used in the development environment.
 
 ## Run Example
 After installing, you can download a data fragment, and checkpoint with 
@@ -74,32 +76,56 @@ bash scripts/downsample_all_events.sh $DSEC_ROOT
 ```
 
 ### Running Evaluation
-This repository implements three scripts for running evaluation of the model on DSEC-Det. 
-The first, evaluates the detection performance of the model after seeing one image, and the subsequent 50 milliseconds of events.
-To run it, specify a device, and logging directory with  type 
-```bash 
-LOG_DIR=/path/to/log
-DEVICE=1
-CUDA_VISIBLE_DEVICES=$DEVICE python scripts/run_test.py --config config/dagr-s-dsec.yaml \
-                                                        --use_image \
-                                                        --img_net resnet50 \
-                                                        --checkpoint data/dagr_s_50.pth \
-                                                        --batch_size 8 \
-                                                        --dataset_directory $DSEC_ROOT \
-                                                        --output_directory $LOG_DIR
+
+**Important**: Before running any training or testing scripts, you need to configure the path variables in the shell scripts:
+- `OUTPUT_DIR` — set to your desired output directory for logs and checkpoints (e.g., `/path/to/logs`)
+- `DATASET_DIR` — set to your DSEC dataset root directory (e.g., `$DSEC_ROOT` or `/path/to/DSEC`)
+
+These variables are defined at the top of each script in the `scripts/` folder and must be updated to match your local setup.
+
+This repository provides three evaluation script variants matching the training variants below:
+
+- `scripts/run_test_dsec_snn_v3_2branch_enhance.sh` — evaluation for the two-branch fusion model with feature enhancement.
+- `scripts/run_test_dsec_snn_v3_2branch.sh` — evaluation for the two-branch fusion model without feature enhancement.
+- `scripts/run_test_dsec_snn_v3.sh` — evaluation for the single-branch model without feature enhancement.
+
+After configuring `OUTPUT_DIR` and `DATASET_DIR` in the script, run:
+```bash
+bash scripts/run_test_dsec_snn_v3_2branch_enhance.sh
 ```
-Finally, to evaluate the interframe detection performance of our method run
+
+Or run the Python scripts directly with custom arguments:
 ```bash
 LOG_DIR=/path/to/log
-DEVICE=1
-CUDA_VISIBLE_DEVICES=$DEVICE python scripts/run_test_interframe.py --config config/eagr-s-dsec.yaml \
-                                                                   --use_image \
-                                                                   --img_net resnet50 \
-                                                                   --checkpoint data/dagr_s_50.pth \
-                                                                   --batch_size 8 \
-                                                                   --dataset_directory $DSEC_ROOT \
-                                                                   --output_directory $LOG_DIR \
-                                                                   --num_interframe_steps 10
+DEVICE=0
+CUDA_VISIBLE_DEVICES=$DEVICE python scripts/test_dsec_snn_v3_2branch_enhance.py \
+    --config config/dagr-s-dsec.yaml \
+    --use_image \
+    --img_net resnet50 \
+    --checkpoint path/to/checkpoint.pth \
+    --batch_size 8 \
+    --dataset_directory /path/to/DSEC \
+    --output_directory $LOG_DIR
+```
+
+For interframe detection performance evaluation:
+```bash
+bash scripts/run_test_dsec_snn_v3_2branch_enhance_interframe.sh
+```
+
+Or customize directly:
+```bash
+LOG_DIR=/path/to/log
+DEVICE=0
+CUDA_VISIBLE_DEVICES=$DEVICE python scripts/test_dsec_snn_v3_2branch_enhance_interframe.py \
+    --config config/dagr-s-dsec.yaml \
+    --use_image \
+    --img_net resnet50 \
+    --checkpoint path/to/checkpoint.pth \
+    --batch_size 8 \
+    --dataset_directory /path/to/DSEC \
+    --output_directory $LOG_DIR \
+    --num_interframe_steps 10
 ```
 This last script will write the high-rate detections from our method into the folder `$LOG_DIR/$WANDB_DIR`, 
 where `$WANDB_DIR` is the automatically generated folder created by wandb. 
@@ -116,34 +142,57 @@ This will start a visualization window showing the detections over a given seque
 to a video, use the `--write_to_output` flag, which will create a video in the folder `$LOG_DIR/$WANDB_DIR/visualization}`.  
 
 ## Training 
-To train on N-Caltech101, download the files with
-
-```bash
-wget https://download.ifi.uzh.ch/rpg/dagr/data/ncaltech101.zip -P $DAGR_DIR/data/
-cd $DAGR_DIR/data/
-unzip ncaltech101.zip 
-rm -rf ncaltech101.zip 
-```
-
-Then run training with 
-
-```bash
-
-python scripts/train_ncaltech101.py --config config/dagr-l-ncaltech.yaml \
-                                    --exp_name ncaltech_l \
-                                    --dataset_directory $DAGR_DIR/data/ \
-                                    --output_directory $DAGR_DIR/logs/
-```
 To train on DSEC, make a symlink to the data directory via 
 ```bash
 ln -s $DSEC_ROOT $DAGR_DIR/data/dsec 
 ```
-Then run training with 
-```bash
 
-python scripts/train_dsec.py --config config/dagr-s-dsec.yaml \
-                             --exp_name dsec_s_50 \
-                             --dataset_directory $DAGR_DIR/data/ \
-                             --output_directory $DAGR_DIR/logs/ \
-                             --use_image --img_net resnet50 --batch_size 32
+This repository provides three dedicated training scripts for the SNN variants used in this work (located in `scripts/`):
+
+**Note**: Before running these shell scripts, open the script file and configure:
+- `OUTPUT_DIR` — set to your desired output directory for logs and checkpoints (e.g., `/path/to/logs`)
+- `DATASET_DIR` — set to your DSEC dataset root directory (e.g., `$DSEC_ROOT` or `/path/to/DSEC`)
+
+Available training scripts:
+
+- `scripts/run_train_dsec_snn_v3_fusion_2branch_enhance.sh` — train two-branch fusion model with feature enhancement.
+- `scripts/run_train_dsec_snn_v3_fusion_2branch.sh` — train two-branch fusion model without feature enhancement.
+- `scripts/run_train_dsec_snn_v3.sh` — train single-branch model without feature enhancement.
+
+After configuring the paths in the scripts, run training with:
+```bash
+bash scripts/run_train_dsec_snn_v3_fusion_2branch_enhance.sh
 ```
+
+Or customize parameters directly:
+```bash
+LOG_DIR=/path/to/logs
+CUDA_VISIBLE_DEVICES=0 python scripts/train_dsec_snn_v3_2branch_enhance.py \
+    --config config/dagr-s-dsec.yaml \
+    --exp_name dsec_fusion_enhance \
+    --dataset_directory /path/to/DSEC \
+    --output_directory $LOG_DIR \
+    --use_image --img_net resnet50 --batch_size 16
+```
+
+To train the other variants, use `run_train_dsec_snn_v3_fusion_2branch.sh` or `run_train_dsec_snn_v3.sh`.
+
+## Reproducing Paper Figures
+
+This repository includes visualization scripts to reproduce figures from the paper:
+
+### Spike Cross-Attention Visualization
+To generate the spike-driven cross-attention comparison figure:
+```bash
+python scripts/draw/drawspikecrossattention.py
+```
+This script visualizes the differences between standard cross-attention and spike-driven cross-attention mechanisms, including attention collapse analysis under different noise levels.
+
+### Voxel Spike Visualization
+To generate the event voxel to spike conversion figure:
+```bash
+python scripts/draw/drawvoxelspike.py
+```
+This script demonstrates the conversion process from continuous event voxel representations to spike-based representations.
+
+The generated plots correspond to the figures presented in the paper.

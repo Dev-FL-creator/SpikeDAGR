@@ -227,7 +227,5 @@ plot_curve(ax_lvar, noise_levels,
            "Logit variance (lower = stable)",
            "(k) Attention logit variance vs. noise level")
 
-plt.savefig("C:/Users/Administrator/Desktop/Nature Communications/edited/spike cross attention/attn_compare.png",
-            dpi=150, bbox_inches="tight", facecolor='white')
-plt.close(fig)
+plt.show()
 print("Done")

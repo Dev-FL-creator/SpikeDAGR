@@ -13,7 +13,7 @@ PYTHON=python
 TEST_SCRIPT=scripts/test_dsec_snn_v3_2branch_enhance_interframe.py
 
 # Output directory
-OUTPUT_DIR=/media/data/hucao/jinkai/dagr/logs_snn_fusion_v3
+OUTPUT_DIR=/path/to/logs
 EXP_NAME=fusion_event_image_sdtv3_bs4_2branch_enhance_interframe
 
 # ------------------------------------------------------------------------------
@@ -50,7 +50,7 @@ NUM_INTERFRAME_STEPS=10
 
 # Dataset
 DATASET=DSEC_Det
-DATASET_DIR=/media/data/hucao/zhenwu/hucao/DSEC
+DATASET_DIR=/path/to/DSEC
 
 # Checkpoint path
 CHECKPOINT="${OUTPUT_DIR}/DSEC_Det/detection/fusion_event_image_sdtv3_bs4_2branch_enhance/last_model.pth"

@@ -127,6 +127,5 @@ draw_spike(ax3, V_s4, 4, "c", "clip + round + normalize  (S = 4)", fontsize=5)
 draw_spike(ax4, V_s8, 8, "d", "clip + round + normalize  (S = 8)", fontsize=4)
  
 
-plt.savefig("C:/Users/Administrator/Desktop/Nature Communications/edited/voxelspike/voxel_spike.png", dpi=150, bbox_inches="tight")
-plt.close(fig)
+plt.show()
 print("Done")
