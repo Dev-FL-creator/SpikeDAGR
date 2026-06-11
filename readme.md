@@ -175,17 +175,19 @@ To train the other variants, use `run_train_dsec_snn_v3_fusion_2branch.sh` or `r
 This repository includes visualization scripts to reproduce figures from the paper:
 
 ### Spike Cross-Attention Visualization
+
 To generate the spike-driven cross-attention comparison figure:
-```bash
+
 python scripts/draw/drawspikecrossattention.py
-```
-This script visualizes the differences between standard cross-attention and spike-driven cross-attention mechanisms, including attention collapse analysis under different noise levels.
+
+This script reproduces the illustrative synthetic attention analysis presented in the paper, comparing standard cross-attention and spike-driven cross-attention under different noise levels.
 
 ### Voxel Spike Visualization
+
 To generate the event voxel to spike conversion figure:
-```bash
+
 python scripts/draw/drawvoxelspike.py
-```
+
 This script demonstrates the conversion process from continuous event voxel representations to spike-based representations.
 
-The generated plots correspond to the figures presented in the paper.
+The generated plots reproduce the illustrative visualizations presented in the paper.
