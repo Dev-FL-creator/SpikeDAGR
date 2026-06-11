@@ -1,6 +1,6 @@
 ## Overview
 
-This repository contains the implementation of our RGB-Event dual-branch object detection framework.
+Our network combines an RGB backbone and a spike-based event backbone through spike-driven cross-attention for robust object detection in challenging driving scenarios.
 
 ![Network Architecture](assets/OverallNetwork.png)
 
@@ -32,7 +32,7 @@ Then, download and install additional dependencies locally
 bash download_and_install_dependencies.sh
 conda install -y h5py blosc-hdf5-plugin
 ```
-Finally, install the spikedagr package
+Finally, install the repository as a local Python package:
 ```bash
 pip install -e .
 ```
