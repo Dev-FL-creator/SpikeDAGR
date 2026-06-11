@@ -9,17 +9,17 @@ First, download the github repository and its dependencies
 ```bash
 WORK_DIR=/path/to/work/directory/
 cd $WORK_DIR
-git clone git@github.com:Dev-FL-creator/dagr.git
-DAGR_DIR=$WORK_DIR/dagr
+git clone git@github.com:Dev-FL-creator/SpikeDAGR.git
+SPIKEDAGR_DIR=$WORK_DIR/SpikeDAGR
 
-cd $DAGR_DIR 
+cd $SPIKEDAGR_DIR 
 
 ```
 Then start by installing the main libraries. Make sure Anaconda (or better Mamba), PyTorch, and CUDA is installed. 
 ```bash
-cd $DAGR_DIR
-conda create -y -n dagr python=3.8 
-conda activate dagr
+cd $SPIKEDAGR_DIR
+conda create -y -n spikedagr  python=3.8 
+conda activate spikedagr 
 conda install -y setuptools==69.5.1 mkl==2024.0 pytorch==1.11.0 torchvision==0.12.0 torchaudio==0.11.0 cudatoolkit=11.3 -c pytorch
 ```
 Then install the pytorch-geometric libraries. This may take a while.
@@ -32,7 +32,7 @@ Then, download and install additional dependencies locally
 bash download_and_install_dependencies.sh
 conda install -y h5py blosc-hdf5-plugin
 ```
-Finally, install the dagr package
+Finally, install the spikedagr package
 ```bash
 pip install -e .
 ```
@@ -75,9 +75,9 @@ To continue, complete sections [Download DSEC](https://github.com/uzh-rpg/dsec-d
 If you already downloaded DSEC, make sure `$DSEC_ROOT` points to it, and instead start at section [Download DSEC-extra
 ](https://github.com/uzh-rpg/dsec-det?tab=readme-ov-file#download-dsec-extra).  
 
-After downloading all the data, change back to $DAGR_DIR, and start by downsampling the events 
+After downloading all the data, change back to $SPIKEDAGR_DIR, and start by downsampling the events 
 ```bash
-cd $DAGR_DIR
+cd $SPIKEDAGR_DIR
 bash scripts/downsample_all_events.sh $DSEC_ROOT
 ```
 
@@ -164,7 +164,7 @@ Below are example detection results on DSEC test sequences:
 ## Training 
 To train on DSEC, make a symlink to the data directory via 
 ```bash
-ln -s $DSEC_ROOT $DAGR_DIR/data/dsec 
+ln -s $DSEC_ROOT $SPIKEDAGR_DIR/data/dsec 
 ```
 
 This repository provides three dedicated training scripts for the SNN variants used in this work (located in `scripts/`):
