@@ -1,6 +1,6 @@
 ## Overview
 
-Our network combines an RGB backbone and a spike-based event backbone through spike-driven cross-attention for robust object detection in challenging driving scenarios.
+Our network combines a CNN-based RGB backbone and an SNN-based event backbone through spike-driven cross-attention for object detection in challenging driving scenarios.
 
 ![Network Architecture](assets/OverallNetwork.png)
 
