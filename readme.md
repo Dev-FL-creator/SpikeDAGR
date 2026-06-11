@@ -178,7 +178,9 @@ This repository includes visualization scripts to reproduce figures from the pap
 
 To generate the spike-driven cross-attention comparison figure:
 
+```bash
 python scripts/draw/drawspikecrossattention.py
+```
 
 This script reproduces the illustrative synthetic attention analysis presented in the paper, comparing standard cross-attention and spike-driven cross-attention under different noise levels.
 
@@ -186,7 +188,9 @@ This script reproduces the illustrative synthetic attention analysis presented i
 
 To generate the event voxel to spike conversion figure:
 
+```bash
 python scripts/draw/drawvoxelspike.py
+```
 
 This script demonstrates the conversion process from continuous event voxel representations to spike-based representations.
 
