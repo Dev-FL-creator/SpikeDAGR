@@ -39,33 +39,6 @@ pip install -e .
 
 **Note**: You can refer to `requirements.txt` for a complete list of package versions used in the development environment.
 
-## Run Example
-After installing, you can download a data fragment, and checkpoint with 
-```bash
-bash download_example_data.sh
-```
-This will download a checkpoint and data fragment of DSEC-Detection on which you can test the code. 
-Once downloaded, run the following command
-```bash 
-LOG_DIR=/path/to/log
-DEVICE=1
-CUDA_VISIBLE_DEVICES=$DEVICE python scripts/run_test_interframe.py --config config/dagr-s-dsec.yaml \
-                                                                   --use_image \
-                                                                   --img_net resnet50 \
-                                                                   --checkpoint data/dagr_s_50.pth \
-                                                                   --batch_size 8 \
-                                                                   --dataset_directory data/DSEC_fragment \
-                                                                   --no_eval \                                                        
-                                                                   --output_directory $LOG_DIR
-```
-note the wandb directory as `$WANDB_DIR` and then visualize the detections with 
-```bash
-python scripts/visualize_detections.py --detections_folder $LOG_DIR/$WANDB_DIR \
-                                       --dataset_directory data/DSEC_fragment/test \
-                                       --vis_time_step_us 1000 \ 
-                                       --event_time_window_us 5000 \
-                                       --sequence zurich_city_13_b
-```
 
 ## Test on DSEC
 Start by downloading the DSEC dataset and the additional labelled data introduced in this work. 
