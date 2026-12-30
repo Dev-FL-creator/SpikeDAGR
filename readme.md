@@ -5,6 +5,14 @@ Our network combines a CNN-based RGB backbone and an SNN-based event backbone th
 ![Network Architecture](assets/OverallNetwork.png)
 
 ## Installation
+
+**Experimental environment**
+
+- Operating system: Ubuntu 20.04
+- GPU: NVIDIA GeForce RTX 3090
+- Typical installation time:
+- Typical demo runtime:
+
 First, download the github repository and its dependencies
 ```bash
 WORK_DIR=/path/to/work/directory/
@@ -54,6 +62,18 @@ cd $SPIKEDAGR_DIR
 bash scripts/downsample_all_events.sh $DSEC_ROOT
 ```
 
+### Pretrained weights
+
+All three checkpoints are included in the [checkpoints](./checkpoints/) directory.
+
+| Model | Checkpoint |
+| --- | --- |
+| Event only | [map26_92.pth](./checkpoints/map26_92.pth) |
+| RGB + events | [map45_82.pth](./checkpoints/map45_82.pth) |
+| RGB + events with feature enhancement | [map46_04.pth](./checkpoints/map46_04.pth) |
+
+Run from the repository root. Set `CHECKPOINT` in the corresponding evaluation script or pass the file path directly, for example `--checkpoint ./checkpoints/map46_04.pth` for the enhanced model.
+
 ### Running Evaluation
 
 **Important**: Before running any training or testing scripts, you need to configure the path variables in the shell scripts:
@@ -81,7 +101,7 @@ CUDA_VISIBLE_DEVICES=$DEVICE python scripts/test_dsec_snn_v3_2branch_enhance.py 
     --config config/dagr-s-dsec.yaml \
     --use_image \
     --img_net resnet50 \
-    --checkpoint path/to/checkpoint.pth \
+    --checkpoint ./checkpoints/map46_04.pth \
     --batch_size 8 \
     --dataset_directory /path/to/DSEC \
     --output_directory $LOG_DIR
@@ -100,7 +120,7 @@ CUDA_VISIBLE_DEVICES=$DEVICE python scripts/test_dsec_snn_v3_2branch_enhance_int
     --config config/dagr-s-dsec.yaml \
     --use_image \
     --img_net resnet50 \
-    --checkpoint path/to/checkpoint.pth \
+    --checkpoint ./checkpoints/map46_04.pth \
     --batch_size 8 \
     --dataset_directory /path/to/DSEC \
     --output_directory $LOG_DIR \

@@ -50,7 +50,7 @@ DATASET=DSEC_Det
 DATASET_DIR=/path/to/DSEC
 
 # Checkpoint path - UPDATE THIS to your actual checkpoint
-CHECKPOINT="${OUTPUT_DIR}/DSEC_Det/detection/${EXP_NAME}/last_model.pth"
+CHECKPOINT="./checkpoints/map45_82.pth"
 
 # Image backbone (must match training)
 IMG_NET=resnet50

@@ -53,7 +53,7 @@ DATASET=DSEC_Det
 DATASET_DIR=/path/to/DSEC
 
 # Checkpoint path
-CHECKPOINT="${OUTPUT_DIR}/DSEC_Det/detection/fusion_event_image_sdtv3_bs4_2branch_enhance/last_model.pth"
+CHECKPOINT="./checkpoints/map46_04.pth"
 
 # Image backbone 
 IMG_NET=resnet50

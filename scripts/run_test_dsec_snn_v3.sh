@@ -58,7 +58,7 @@ DATASET=DSEC_Det
 DATASET_DIR=/path/to/DSEC
 
 # Checkpoint path - UPDATE THIS to your actual checkpoint
-CHECKPOINT="${OUTPUT_DIR}/DSEC_Det/detection/${EXP_NAME}/last_model.pth"
+CHECKPOINT="./checkpoints/map26_92.pth"
 
 # ------------------------------------------------------------------------------
 # Logging
